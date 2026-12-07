@@ -12,10 +12,10 @@ Guarda las migraciones de Alembic en `backend/migrations/`, las pruebas en `back
 ServicioSocialPuntoDeVenta2/
 ├── AGENTS.md
 ├── .gitignore
+├── requirements.txt
 ├── backend/
 │   ├── .env
 │   ├── .venv/
-│   ├── requirements.txt
 │   ├── alembic.ini
 │   ├── app/
 │   │   ├── __init__.py
@@ -89,7 +89,7 @@ ServicioSocialPuntoDeVenta2/
 Ejecuta estos comandos en PowerShell desde `backend/` conforme estén disponibles los archivos de cada paso.
 
 - `py -V:3.13 -m venv .venv` crea el entorno virtual de Python.
-- `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` instala las dependencias.
+- `.\.venv\Scripts\python.exe -m pip install -r ..\requirements.txt` instala las dependencias.
 - `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000` inicia la aplicación. Abre `/docs` para consultar la API.
 - `.\.venv\Scripts\python.exe -m alembic upgrade head` aplica las migraciones de SQLite.
 - `.\.venv\Scripts\python.exe -m pytest` ejecuta las pruebas.
