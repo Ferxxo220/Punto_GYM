@@ -103,7 +103,11 @@ Usa cuatro espacios de sangría en Python, `snake_case` para módulos y funcione
 
 Nombra los archivos de prueba `test_*.py` y las funciones `test_*`. Prueba `reglas.py` con fechas fijas y sin base de datos. Para las pruebas de API, usa `TestClient` de FastAPI y una base temporal de SQLite. Cubre los errores de validación, las fechas límite de vigencia, las solicitudes de pago repetidas y la reversión de transacciones.
 
-Además de las pruebas automatizadas, demuestra en vivo el funcionamiento de cada paso para que el usuario pueda observar la prueba mientras se ejecuta. Antes de empezar, indica qué vas a comprobar y cuál es el resultado esperado. Ejecuta el flujo en la pantalla correspondiente o en `/docs` desde un navegador visible. Para comprobaciones de consola, ejecuta el comando en una terminal visible. Deja el resultado a la vista para que el usuario pueda compararlo con lo esperado.
+### Pruebas en vivo
+
+Además de las pruebas automatizadas, demuestra en vivo el funcionamiento de cada paso. Para las comprobaciones de consola, ejecuta los comandos en una **ventana visible de PowerShell**. En esa misma ventana, indica qué vas a comprobar y qué resultado esperas antes de ejecutar cada prueba. Muestra la salida real, indica si la prueba pasó o falló y deja la ventana abierta al terminar para que el usuario pueda revisarla.
+
+Para los flujos de la aplicación, muestra la prueba en la pantalla correspondiente o en `/docs` desde un navegador visible.
 
 ## Aprobación de cambios, commits y pull requests
 
