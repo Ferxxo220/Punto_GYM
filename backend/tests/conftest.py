@@ -7,11 +7,11 @@ import pytest
 def motor_sqlite(tmp_path):
     from alembic import command
     from alembic.config import Config
-    from sqlalchemy import create_engine
-    from sqlalchemy.engine import URL
+
+    from app.database import crear_motor_sqlite
 
     ruta_base_datos = tmp_path / "pruebas.sqlite3"
-    motor = create_engine(URL.create("sqlite", database=str(ruta_base_datos)))
+    motor = crear_motor_sqlite(ruta_base_datos)
     alembic = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
 
     try:
