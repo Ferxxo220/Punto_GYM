@@ -1,8 +1,11 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -23,6 +26,14 @@ async def ciclo_de_vida(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Punto de venta", lifespan=ciclo_de_vida)
 app.include_router(planes.router)
 app.include_router(socios.router)
+
+DIRECTORIO_FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
+app.mount("/frontend", StaticFiles(directory=DIRECTORIO_FRONTEND), name="frontend")
+
+
+@app.get("/", include_in_schema=False)
+def menu_principal() -> FileResponse:
+    return FileResponse(DIRECTORIO_FRONTEND / "index.html")
 
 
 @app.get("/api/salud", responses={503: {"description": "SQLite no disponible"}})

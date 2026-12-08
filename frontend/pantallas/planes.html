@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planes | Punto de venta</title>
+  <link rel="stylesheet" href="/frontend/css/estilos.css">
+  <script type="module" src="/frontend/js/planes.js"></script>
+</head>
+<body>
+  <header class="pagina encabezado">
+    <div class="marca">
+      <img src="/frontend/img/Logo_Dentro.png" alt="Gymshark" width="547" height="365">
+    </div>
+    <h1>Planes</h1>
+  </header>
+
+  <main class="pagina pantalla-planes">
+    <a class="enlace-volver" href="/"><span aria-hidden="true">←</span> Menú principal</a>
+
+    <div class="marco-tabla">
+      <table class="tabla-planes" aria-label="Planes activos">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Precio (MXN)</th>
+            <th scope="col">Duración</th>
+          </tr>
+        </thead>
+        <tbody id="listado-planes">
+          <tr><td colspan="3" class="tabla-estado">Cargando planes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="acciones-planes">
+      <div>
+        <p class="mensaje-planes" id="mensaje-planes" role="status"></p>
+        <button class="boton-texto" id="reintentar-planes" type="button" hidden>Reintentar</button>
+      </div>
+      <button class="boton boton-principal" id="abrir-nuevo-plan" type="button">
+        <span class="boton-icono" aria-hidden="true">+</span>
+        Nuevo plan
+      </button>
+    </div>
+  </main>
+
+  <dialog class="dialogo-plan" id="nuevo-plan" aria-labelledby="titulo-nuevo-plan">
+    <header class="dialogo-encabezado">
+      <h2 id="titulo-nuevo-plan">Nuevo plan</h2>
+      <button class="boton-cerrar" id="cerrar-nuevo-plan" type="button" aria-label="Cerrar">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <form class="formulario-plan" id="formulario-plan">
+      <div class="campo">
+        <label for="nombre-plan">Nombre del plan</label>
+        <input id="nombre-plan" name="nombre" type="text" maxlength="100" required autofocus>
+      </div>
+      <div class="campo">
+        <label for="precio-plan">Precio (MXN)</label>
+        <div class="campo-moneda">
+          <span aria-hidden="true">$</span>
+          <input id="precio-plan" name="precio" type="text" inputmode="decimal" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="duracion-plan">Días de duración</label>
+        <input id="duracion-plan" name="duracion" type="number" min="1" step="1" required>
+      </div>
+      <p class="mensaje-error" id="error-plan" role="alert"></p>
+
+      <footer class="dialogo-acciones">
+        <button class="boton boton-secundario" id="cancelar-nuevo-plan" type="button">Cancelar</button>
+        <button class="boton boton-principal" id="guardar-plan" type="submit">Guardar plan</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>
