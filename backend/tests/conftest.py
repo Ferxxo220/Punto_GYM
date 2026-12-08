@@ -1,20 +1,15 @@
 from pathlib import Path
 
 import pytest
-from alembic import command
-from alembic.config import Config
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
-from sqlalchemy.orm import Session
-
-from app import main
-from app.config import configuracion
-from app.database import obtener_sesion
 
 
 @pytest.fixture
 def motor_sqlite(tmp_path):
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import create_engine
+    from sqlalchemy.engine import URL
+
     ruta_base_datos = tmp_path / "pruebas.sqlite3"
     motor = create_engine(URL.create("sqlite", database=str(ruta_base_datos)))
     alembic = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
@@ -30,6 +25,13 @@ def motor_sqlite(tmp_path):
 
 @pytest.fixture
 def cliente(motor_sqlite, monkeypatch):
+    from fastapi.testclient import TestClient
+    from sqlalchemy.orm import Session
+
+    from app import main
+    from app.config import configuracion
+    from app.database import obtener_sesion
+
     def obtener_sesion_prueba():
         with Session(motor_sqlite) as sesion:
             yield sesion
