@@ -86,11 +86,6 @@ ServicioSocialPuntoDeVenta2/
 
 ## Desarrollo local
 
-Prepara el entorno en PowerShell desde la raíz del repositorio.
-
-- `py -V:3.13 -m venv .venv` crea el entorno virtual de Python.
-- `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` instala las dependencias.
-
 Desde `backend/`, ejecuta estos comandos conforme estén disponibles los archivos de cada paso.
 
 - `..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000` inicia la aplicación. Abre `/docs` para consultar la API.
