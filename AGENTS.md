@@ -13,9 +13,9 @@ ServicioSocialPuntoDeVenta2/
 ├── AGENTS.md
 ├── .gitignore
 ├── requirements.txt
+├── .venv/
 ├── backend/
 │   ├── .env
-│   ├── .venv/
 │   ├── alembic.ini
 │   ├── app/
 │   │   ├── __init__.py
@@ -86,19 +86,24 @@ ServicioSocialPuntoDeVenta2/
 
 ## Desarrollo local
 
-Ejecuta estos comandos en PowerShell desde `backend/` conforme estén disponibles los archivos de cada paso.
+Prepara el entorno en PowerShell desde la raíz del repositorio.
 
 - `py -V:3.13 -m venv .venv` crea el entorno virtual de Python.
-- `.\.venv\Scripts\python.exe -m pip install -r ..\requirements.txt` instala las dependencias.
-- `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000` inicia la aplicación. Abre `/docs` para consultar la API.
-- `.\.venv\Scripts\python.exe -m alembic upgrade head` aplica las migraciones de SQLite.
-- `.\.venv\Scripts\python.exe -m pytest` ejecuta las pruebas.
+- `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` instala las dependencias.
+
+Desde `backend/`, ejecuta estos comandos conforme estén disponibles los archivos de cada paso.
+
+- `..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000` inicia la aplicación. Abre `/docs` para consultar la API.
+- `..\.venv\Scripts\python.exe -m alembic upgrade head` aplica las migraciones de SQLite.
+- `..\.venv\Scripts\python.exe -m pytest` ejecuta las pruebas.
 
 ## Estilo de código y pruebas
 
 Usa cuatro espacios de sangría en Python, `snake_case` para módulos y funciones, y `PascalCase` para clases. Usa dos espacios en HTML, CSS y JavaScript. Asigna una sola responsabilidad a cada archivo. Registra el pago y actualiza la membresía en una sola transacción del servicio.
 
 Nombra los archivos de prueba `test_*.py` y las funciones `test_*`. Prueba `reglas.py` con fechas fijas y sin base de datos. Para las pruebas de API, usa `TestClient` de FastAPI y una base temporal de SQLite. Cubre los errores de validación, las fechas límite de vigencia, las solicitudes de pago repetidas y la reversión de transacciones.
+
+Además de las pruebas automatizadas, demuestra en vivo el funcionamiento de cada paso para que el usuario pueda observar la prueba mientras se ejecuta. Antes de empezar, indica qué vas a comprobar y cuál es el resultado esperado. Ejecuta el flujo en la pantalla correspondiente o en `/docs` desde un navegador visible. Para comprobaciones de consola, ejecuta el comando en una terminal visible. Deja el resultado a la vista para que el usuario pueda compararlo con lo esperado.
 
 ## Aprobación de cambios, commits y pull requests
 
