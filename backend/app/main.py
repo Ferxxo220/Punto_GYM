@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .database import motor, obtener_sesion, preparar_directorio_base_datos
+from .routers import planes
 
 
 @asynccontextmanager
@@ -20,6 +21,7 @@ async def ciclo_de_vida(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Punto de venta", lifespan=ciclo_de_vida)
+app.include_router(planes.router)
 
 
 @app.get("/api/salud", responses={503: {"description": "SQLite no disponible"}})
